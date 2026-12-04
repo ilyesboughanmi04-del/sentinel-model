@@ -1,0 +1,15 @@
+**/__pycache__
+**/*.pyc
+.git
+.venv
+venv
+.env
+.env.*
+**/.env
+ml-training
+database
+docs
+tests
+backend/tests
+**/.pytest_cache
+github info
