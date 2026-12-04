@@ -1,0 +1,58 @@
+label,method,path,query,note
+normal,GET,/,,home
+normal,GET,/products,,catalogue
+normal,GET,/products/1,,detail
+normal,GET,/products/2,,detail
+normal,GET,/products/3,,detail
+normal,GET,/products/4,,detail
+normal,GET,/products/5,,detail
+normal,GET,/products/6,,detail
+normal,GET,/products/7,,detail
+normal,GET,/products/8,,detail
+normal,GET,/products/42,,unknown product id
+normal,GET,/search,,search page
+normal,GET,/contact,,contact page
+normal,GET,/login,,login page
+normal,GET,/api/search,q=laptop,search
+normal,GET,/api/search,q=phone,search
+normal,GET,/api/search,q=wireless+mouse,search with space
+normal,GET,/api/search,q=USB-C+hub,search mixed case
+normal,GET,/api/search,q=27-inch+monitor,search digits
+normal,GET,/api/search,q=noise+cancelling+headphones,search long
+normal,GET,/api/search,q=headphones+%26+speakers,search encoded ampersand
+normal,GET,/api/search,q=caf%C3%A9,search non-ascii
+normal,GET,/api/search,q=keyboard%2C+mouse,search comma
+normal,GET,/api/search,q=4K,search short
+normal,GET,/api/search,q=100%25+wireless,search percent sign
+normal,GET,/api/search,q=O%27Neil+speaker,search apostrophe in name
+normal,GET,/api/search,q=laptop+pro+14+16GB,search model
+normal,POST,/api/contact,,contact submit (body not inspected)
+normal,POST,/api/login,,login submit (body not inspected)
+normal,GET,/products,utm_source=newsletter&utm_medium=email,marketing params
+normal,GET,/,ref=homepage,referral param
+normal,GET,/products/3,from=search,navigation param
+anomalous,GET,/api/search,q=1%27+OR+%271%27%3D%271,sqli tautology
+anomalous,GET,/api/search,q=%27+UNION+SELECT+username%2C+password+FROM+users--,sqli union
+anomalous,GET,/api/search,q=laptop%27%3B+DROP+TABLE+products%3B--,sqli drop
+anomalous,GET,/api/search,q=1%27%3B+WAITFOR+DELAY+%270%3A0%3A5%27--,sqli time based
+anomalous,GET,/products,id=1+AND+1%3D1,sqli boolean
+anomalous,GET,/api/search,q=%3Cscript%3Ealert(1)%3C%2Fscript%3E,xss script
+anomalous,GET,/api/search,q=%3Cimg+src%3Dx+onerror%3Dalert(document.cookie)%3E,xss img onerror
+anomalous,GET,/api/search,q=javascript%3Aalert(1),xss javascript uri
+anomalous,GET,/api/search,q=%253Cscript%253Ealert(1)%253C%252Fscript%253E,xss double encoded
+anomalous,GET,/products,file=..%2F..%2F..%2Fetc%2Fpasswd,traversal query
+anomalous,GET,/api/search,q=..%5C..%5Cwindows%5Cwin.ini,traversal windows
+anomalous,GET,/api/search,q=phone%3Bcat+%2Fetc%2Fpasswd,command injection
+anomalous,GET,/api/search,q=%60whoami%60,command injection backticks
+anomalous,GET,/api/search,q=x%0d%0aSet-Cookie%3A+admin%3Dtrue,crlf injection
+anomalous,GET,/api/search,q=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%25n%25n%25n,overflow format string
+anomalous,GET,/wp-login.php,,scanner probe
+anomalous,GET,/phpmyadmin/index.php,,scanner probe
+anomalous,GET,/.env,,secret file probe
+anomalous,GET,/admin/config.php.bak,,backup file probe
+anomalous,GET,/backup.sql,,backup file probe
+anomalous,GET,/cgi-bin/test.cgi,,cgi probe
+anomalous,GET,/.git/config,,repository probe
+anomalous,GET,/products/3.old,,backup file probe
+anomalous,GET,/api/search,q=a&q=b&q=%27--,parameter pollution with sqli
+anomalous,GET,/api/search,q=%00%27+or+1%3D1,null byte sqli

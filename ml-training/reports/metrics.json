@@ -1,0 +1,100 @@
+{
+  "test": {
+    "roc_auc": 0.7712,
+    "pr_auc": 0.6848,
+    "threshold": 0.8059,
+    "accuracy": 0.8526,
+    "precision": 0.9427,
+    "recall": 0.5497,
+    "f1": 0.6945,
+    "f2": 0.5997,
+    "false_positive_rate": 0.0146,
+    "confusion_matrix": {
+      "tn": 9828,
+      "fp": 146,
+      "fn": 1969,
+      "tp": 2404
+    }
+  },
+  "test_at_threshold_high": {
+    "threshold": 0.8463,
+    "accuracy": 0.8451,
+    "precision": 0.99,
+    "recall": 0.4969,
+    "f1": 0.6617,
+    "f2": 0.5519,
+    "false_positive_rate": 0.0022,
+    "confusion_matrix": {
+      "tn": 9952,
+      "fp": 22,
+      "fn": 2200,
+      "tp": 2173
+    }
+  },
+  "test_unique_requests": {
+    "roc_auc": 0.7327,
+    "pr_auc": 0.7346,
+    "threshold": 0.8059,
+    "accuracy": 0.7298,
+    "precision": 0.9223,
+    "recall": 0.4879,
+    "f1": 0.6382,
+    "f2": 0.5386,
+    "false_positive_rate": 0.0393,
+    "confusion_matrix": {
+      "tn": 1786,
+      "fp": 73,
+      "fn": 909,
+      "tp": 866
+    }
+  },
+  "test_recall_by_family": [
+    {
+      "family": "none",
+      "count": 1499,
+      "recall": 0.3936
+    },
+    {
+      "family": "sqli",
+      "count": 170,
+      "recall": 1.0
+    },
+    {
+      "family": "xss",
+      "count": 106,
+      "recall": 1.0
+    }
+  ],
+  "test_no_pattern_anomalies": {
+    "no_params (resource probes)": {
+      "count": 323,
+      "recall": 0.8669
+    },
+    "with_params (app-specific tampering)": {
+      "count": 1176,
+      "recall": 0.2636
+    }
+  },
+  "minishop_controlled": {
+    "threshold": 0.8059,
+    "accuracy": 0.9825,
+    "precision": 0.9615,
+    "recall": 1.0,
+    "f1": 0.9804,
+    "f2": 0.9921,
+    "false_positive_rate": 0.0312,
+    "confusion_matrix": {
+      "tn": 31,
+      "fp": 1,
+      "fn": 0,
+      "tp": 25
+    }
+  },
+  "latency": {
+    "n": 500,
+    "p50_ms": 3.353,
+    "p95_ms": 3.769,
+    "mean_ms": 3.271,
+    "conditions": "single request, local AMD64 CPU, Python 3.14.10, scikit-learn 1.9.1"
+  }
+}

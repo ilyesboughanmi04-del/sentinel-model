@@ -12,7 +12,10 @@ venv/
 .ipynb_checkpoints/
 
 # data (never commit datasets)
-ml-training/data/
+ml-training/data/raw/*
+!ml-training/data/raw/csic2010/
+ml-training/data/raw/csic2010/*
+!ml-training/data/raw/csic2010/SHA256SUMS
 
 # node
 node_modules/

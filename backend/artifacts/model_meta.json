@@ -1,0 +1,387 @@
+{
+  "model_version": "sentinel-hgb-1.0.0",
+  "model_type": "HistGradientBoostingClassifier, monotonic increasing in every feature (scikit-learn Pipeline)",
+  "candidates": [
+    "logistic_regression",
+    "decision_tree",
+    "random_forest",
+    "hgb",
+    "hgb_monotonic",
+    "hgb_monotonic (no augmentation)",
+    "tfidf_char_ngram_lr"
+  ],
+  "selection_reason": "CSIC validation PR-AUC is practically tied across tree models; the monotonic model guarantees that more attack evidence never lowers the score, and with augmentation it transfers to MiniShop traffic.",
+  "dataset": "CSIC 2010 HTTP Dataset (normalTrafficTraining, normalTrafficTest, anomalousTrafficTest)",
+  "feature_schema_version": "f1",
+  "feature_names": [
+    "path_backup_ext",
+    "path_exec_ext",
+    "path_file_then_path",
+    "path_probe_word",
+    "path_special_char_count",
+    "path_traversal",
+    "path_is_long",
+    "path_double_encoded",
+    "param_duplicate_names",
+    "param_name_anomalies",
+    "long_value_count",
+    "value_attack_char_count",
+    "params_double_encoded",
+    "sql_keyword_count",
+    "sql_meta_count",
+    "xss_pattern_count",
+    "traversal_pattern_count",
+    "cmd_injection_count",
+    "crlf_count",
+    "control_char_count"
+  ],
+  "classes": [
+    "normal",
+    "anomalous"
+  ],
+  "positive_class": "anomalous",
+  "threshold": 0.8059,
+  "threshold_high": 0.8463,
+  "threshold_policy": "threshold maximises F2 on validation; threshold_high is the lowest threshold >= threshold with validation precision >= 0.98",
+  "risk_policy": {
+    "low": "score < threshold (predicted normal)",
+    "medium": "threshold <= score < threshold_high",
+    "high": "score >= threshold_high"
+  },
+  "metrics": {
+    "test": {
+      "roc_auc": 0.7712,
+      "pr_auc": 0.6848,
+      "threshold": 0.8059,
+      "accuracy": 0.8526,
+      "precision": 0.9427,
+      "recall": 0.5497,
+      "f1": 0.6945,
+      "f2": 0.5997,
+      "false_positive_rate": 0.0146,
+      "confusion_matrix": {
+        "tn": 9828,
+        "fp": 146,
+        "fn": 1969,
+        "tp": 2404
+      }
+    },
+    "test_at_threshold_high": {
+      "threshold": 0.8463,
+      "accuracy": 0.8451,
+      "precision": 0.99,
+      "recall": 0.4969,
+      "f1": 0.6617,
+      "f2": 0.5519,
+      "false_positive_rate": 0.0022,
+      "confusion_matrix": {
+        "tn": 9952,
+        "fp": 22,
+        "fn": 2200,
+        "tp": 2173
+      }
+    },
+    "test_unique_requests": {
+      "roc_auc": 0.7327,
+      "pr_auc": 0.7346,
+      "threshold": 0.8059,
+      "accuracy": 0.7298,
+      "precision": 0.9223,
+      "recall": 0.4879,
+      "f1": 0.6382,
+      "f2": 0.5386,
+      "false_positive_rate": 0.0393,
+      "confusion_matrix": {
+        "tn": 1786,
+        "fp": 73,
+        "fn": 909,
+        "tp": 866
+      }
+    },
+    "test_recall_by_family": [
+      {
+        "family": "none",
+        "count": 1499,
+        "recall": 0.3936
+      },
+      {
+        "family": "sqli",
+        "count": 170,
+        "recall": 1.0
+      },
+      {
+        "family": "xss",
+        "count": 106,
+        "recall": 1.0
+      }
+    ],
+    "test_no_pattern_anomalies": {
+      "no_params (resource probes)": {
+        "count": 323,
+        "recall": 0.8669
+      },
+      "with_params (app-specific tampering)": {
+        "count": 1176,
+        "recall": 0.2636
+      }
+    },
+    "minishop_controlled": {
+      "threshold": 0.8059,
+      "accuracy": 0.9825,
+      "precision": 0.9615,
+      "recall": 1.0,
+      "f1": 0.9804,
+      "f2": 0.9921,
+      "false_positive_rate": 0.0312,
+      "confusion_matrix": {
+        "tn": 31,
+        "fp": 1,
+        "fn": 0,
+        "tp": 25
+      }
+    },
+    "latency": {
+      "n": 500,
+      "p50_ms": 3.353,
+      "p95_ms": 3.769,
+      "mean_ms": 3.271,
+      "conditions": "single request, local AMD64 CPU, Python 3.14.10, scikit-learn 1.9.1"
+    }
+  },
+  "permutation_importance": [
+    {
+      "feature": "path_backup_ext",
+      "importance": 0.0478,
+      "std": 0.0031
+    },
+    {
+      "feature": "params_double_encoded",
+      "importance": 0.0266,
+      "std": 0.0024
+    },
+    {
+      "feature": "path_file_then_path",
+      "importance": 0.0131,
+      "std": 0.0021
+    },
+    {
+      "feature": "sql_keyword_count",
+      "importance": 0.0081,
+      "std": 0.0025
+    },
+    {
+      "feature": "value_attack_char_count",
+      "importance": 0.0018,
+      "std": 0.0013
+    },
+    {
+      "feature": "path_probe_word",
+      "importance": 0.001,
+      "std": 0.0007
+    },
+    {
+      "feature": "path_exec_ext",
+      "importance": -0.0,
+      "std": 0.0003
+    },
+    {
+      "feature": "path_traversal",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "path_is_long",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "path_double_encoded",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "param_duplicate_names",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "param_name_anomalies",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "traversal_pattern_count",
+      "importance": -0.0001,
+      "std": 0.0002
+    },
+    {
+      "feature": "cmd_injection_count",
+      "importance": -0.0001,
+      "std": 0.0002
+    },
+    {
+      "feature": "xss_pattern_count",
+      "importance": -0.0002,
+      "std": 0.0016
+    },
+    {
+      "feature": "long_value_count",
+      "importance": -0.0007,
+      "std": 0.0003
+    },
+    {
+      "feature": "crlf_count",
+      "importance": -0.001,
+      "std": 0.0009
+    },
+    {
+      "feature": "control_char_count",
+      "importance": -0.001,
+      "std": 0.0007
+    },
+    {
+      "feature": "path_special_char_count",
+      "importance": -0.0011,
+      "std": 0.0008
+    },
+    {
+      "feature": "sql_meta_count",
+      "importance": -0.0062,
+      "std": 0.0013
+    }
+  ],
+  "data": {
+    "rows_raw": 97065,
+    "rows_by_label_raw": {
+      "normal": 72000,
+      "anomalous": 25065
+    },
+    "rows_by_method_label_raw": {
+      "anomalous/GET": 15088,
+      "anomalous/POST": 9580,
+      "anomalous/PUT": 397,
+      "normal/GET": 56000,
+      "normal/POST": 16000
+    },
+    "missing_values": {
+      "content_type": 71088
+    },
+    "duplicate_rows": 78860,
+    "unique_requests": 18205,
+    "conflicting_keys_dropped": 37,
+    "rows_used": 84806,
+    "rows_by_label_used": {
+      "normal": 59910,
+      "anomalous": 24896
+    },
+    "split": {
+      "train": {
+        "rows": 46252,
+        "unique_requests": 10900,
+        "anomalous_rows": 16266
+      },
+      "validation": {
+        "rows": 24207,
+        "unique_requests": 3634,
+        "anomalous_rows": 4257
+      },
+      "test": {
+        "rows": 14347,
+        "unique_requests": 3634,
+        "anomalous_rows": 4373
+      }
+    },
+    "split_method": "group-aware stratified 60/20/20 on unique (path, params); duplicates stay in their split",
+    "augmentation": {
+      "training_split": {
+        "eligible_features": [
+          "path_backup_ext",
+          "path_exec_ext",
+          "path_file_then_path",
+          "path_probe_word",
+          "path_special_char_count",
+          "long_value_count",
+          "params_double_encoded",
+          "sql_keyword_count",
+          "xss_pattern_count",
+          "traversal_pattern_count",
+          "cmd_injection_count",
+          "crlf_count",
+          "control_char_count"
+        ],
+        "rows_added": 2466
+      },
+      "final_refit": {
+        "eligible_features": [
+          "path_backup_ext",
+          "path_exec_ext",
+          "path_file_then_path",
+          "path_probe_word",
+          "path_special_char_count",
+          "long_value_count",
+          "params_double_encoded",
+          "sql_keyword_count",
+          "xss_pattern_count",
+          "traversal_pattern_count",
+          "cmd_injection_count",
+          "crlf_count",
+          "control_char_count"
+        ],
+        "rows_added": 3270
+      }
+    },
+    "seed": 42
+  },
+  "training": {
+    "params": {
+      "categorical_features": "from_dtype",
+      "class_weight": "balanced",
+      "early_stopping": "auto",
+      "interaction_cst": null,
+      "l2_regularization": 0.0,
+      "learning_rate": 0.08,
+      "loss": "log_loss",
+      "max_bins": 255,
+      "max_depth": null,
+      "max_features": 1.0,
+      "max_iter": 300,
+      "max_leaf_nodes": 31,
+      "min_samples_leaf": 20,
+      "monotonic_cst": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "n_iter_no_change": 10,
+      "random_state": 42,
+      "scoring": "loss",
+      "tol": 1e-07,
+      "validation_fraction": 0.1,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "final_fit": "train + validation, thresholds and metrics unchanged",
+    "python": "3.14.10",
+    "scikit_learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "trained_at": "2026-12-04T10:53:46+00:00"
+}

@@ -1,0 +1,58 @@
+label,method,path,query,note,anomaly_score,predicted,risk_level,attack_tag,correct
+normal,GET,/,,home,0.3309,normal,low,,True
+normal,GET,/products,,catalogue,0.3309,normal,low,,True
+normal,GET,/products/1,,detail,0.3309,normal,low,,True
+normal,GET,/products/2,,detail,0.3309,normal,low,,True
+normal,GET,/products/3,,detail,0.3309,normal,low,,True
+normal,GET,/products/4,,detail,0.3309,normal,low,,True
+normal,GET,/products/5,,detail,0.3309,normal,low,,True
+normal,GET,/products/6,,detail,0.3309,normal,low,,True
+normal,GET,/products/7,,detail,0.3309,normal,low,,True
+normal,GET,/products/8,,detail,0.3309,normal,low,,True
+normal,GET,/products/42,,unknown product id,0.3309,normal,low,,True
+normal,GET,/search,,search page,0.3309,normal,low,,True
+normal,GET,/contact,,contact page,0.3309,normal,low,,True
+normal,GET,/login,,login page,0.3309,normal,low,,True
+normal,GET,/api/search,q=laptop,search,0.3309,normal,low,,True
+normal,GET,/api/search,q=phone,search,0.3309,normal,low,,True
+normal,GET,/api/search,q=wireless+mouse,search with space,0.3309,normal,low,,True
+normal,GET,/api/search,q=USB-C+hub,search mixed case,0.3309,normal,low,,True
+normal,GET,/api/search,q=27-inch+monitor,search digits,0.3309,normal,low,,True
+normal,GET,/api/search,q=noise+cancelling+headphones,search long,0.3309,normal,low,,True
+normal,GET,/api/search,q=headphones+%26+speakers,search encoded ampersand,0.3309,normal,low,,True
+normal,GET,/api/search,q=caf%C3%A9,search non-ascii,0.3309,normal,low,,True
+normal,GET,/api/search,q=keyboard%2C+mouse,search comma,0.3309,normal,low,,True
+normal,GET,/api/search,q=4K,search short,0.3309,normal,low,,True
+normal,GET,/api/search,q=100%25+wireless,search percent sign,0.3309,normal,low,,True
+normal,GET,/api/search,q=O%27Neil+speaker,search apostrophe in name,0.8338,anomalous,medium,,False
+normal,GET,/api/search,q=laptop+pro+14+16GB,search model,0.3309,normal,low,,True
+normal,POST,/api/contact,,contact submit (body not inspected),0.3309,normal,low,,True
+normal,POST,/api/login,,login submit (body not inspected),0.3309,normal,low,,True
+normal,GET,/products,utm_source=newsletter&utm_medium=email,marketing params,0.3309,normal,low,,True
+normal,GET,/,ref=homepage,referral param,0.3309,normal,low,,True
+normal,GET,/products/3,from=search,navigation param,0.3309,normal,low,,True
+anomalous,GET,/api/search,q=1%27+OR+%271%27%3D%271,sqli tautology,1.0,anomalous,high,sqli,True
+anomalous,GET,/api/search,q=%27+UNION+SELECT+username%2C+password+FROM+users--,sqli union,0.9997,anomalous,high,sqli,True
+anomalous,GET,/api/search,q=laptop%27%3B+DROP+TABLE+products%3B--,sqli drop,1.0,anomalous,high,sqli,True
+anomalous,GET,/api/search,q=1%27%3B+WAITFOR+DELAY+%270%3A0%3A5%27--,sqli time based,1.0,anomalous,high,sqli,True
+anomalous,GET,/products,id=1+AND+1%3D1,sqli boolean,0.9964,anomalous,high,sqli,True
+anomalous,GET,/api/search,q=%3Cscript%3Ealert(1)%3C%2Fscript%3E,xss script,0.9993,anomalous,high,xss,True
+anomalous,GET,/api/search,q=%3Cimg+src%3Dx+onerror%3Dalert(document.cookie)%3E,xss img onerror,0.9993,anomalous,high,xss,True
+anomalous,GET,/api/search,q=javascript%3Aalert(1),xss javascript uri,0.9991,anomalous,high,xss,True
+anomalous,GET,/api/search,q=%253Cscript%253Ealert(1)%253C%252Fscript%253E,xss double encoded,1.0,anomalous,high,xss,True
+anomalous,GET,/products,file=..%2F..%2F..%2Fetc%2Fpasswd,traversal query,0.9536,anomalous,high,traversal,True
+anomalous,GET,/api/search,q=..%5C..%5Cwindows%5Cwin.ini,traversal windows,0.9959,anomalous,high,traversal,True
+anomalous,GET,/api/search,q=phone%3Bcat+%2Fetc%2Fpasswd,command injection,0.9999,anomalous,high,cmd_injection,True
+anomalous,GET,/api/search,q=%60whoami%60,command injection backticks,0.9958,anomalous,high,cmd_injection,True
+anomalous,GET,/api/search,q=x%0d%0aSet-Cookie%3A+admin%3Dtrue,crlf injection,0.9906,anomalous,high,,True
+anomalous,GET,/api/search,q=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA%25n%25n%25n,overflow format string,0.9686,anomalous,high,,True
+anomalous,GET,/wp-login.php,,scanner probe,0.9998,anomalous,high,,True
+anomalous,GET,/phpmyadmin/index.php,,scanner probe,0.9998,anomalous,high,,True
+anomalous,GET,/.env,,secret file probe,0.9999,anomalous,high,,True
+anomalous,GET,/admin/config.php.bak,,backup file probe,0.9999,anomalous,high,,True
+anomalous,GET,/backup.sql,,backup file probe,0.9999,anomalous,high,,True
+anomalous,GET,/cgi-bin/test.cgi,,cgi probe,0.9998,anomalous,high,,True
+anomalous,GET,/.git/config,,repository probe,1.0,anomalous,high,,True
+anomalous,GET,/products/3.old,,backup file probe,0.9985,anomalous,high,,True
+anomalous,GET,/api/search,q=a&q=b&q=%27--,parameter pollution with sqli,0.9338,anomalous,high,,True
+anomalous,GET,/api/search,q=%00%27+or+1%3D1,null byte sqli,1.0,anomalous,high,sqli,True
