@@ -84,9 +84,13 @@ ARTIFACTS = REPO / "backend" / "artifacts"
 CONTROLLED = REPO / "ml-training" / "data" / "minishop_controlled.csv"
 
 # Threshold policy (validation split only):
-#   t      = threshold maximising F2 (recall weighted twice as much as precision)
+#   t      = threshold maximising F2 (recall weighted twice as much as precision) among
+#            thresholds whose false-positive rate is <= MAX_FPR. Without the cap, F2 can
+#            prefer "flag everything" whenever anomalies are common in the evaluation data,
+#            while live traffic is mostly normal.
 #   t_high = lowest threshold >= t whose validation precision is >= 0.98
 F_BETA = 2.0
+MAX_FPR = 0.02
 HIGH_PRECISION = 0.98
 
 
@@ -251,11 +255,15 @@ def ranking_metrics(y, score) -> dict:
 
 
 def choose_thresholds(y, score) -> tuple[float, float]:
+    y, score = np.asarray(y), np.asarray(score)
     precision, recall, thresholds = precision_recall_curve(y, score)
     precision, recall = precision[:-1], recall[:-1]
     b2 = F_BETA**2
     fbeta = (1 + b2) * precision * recall / np.maximum(b2 * precision + recall, 1e-12)
-    t = float(thresholds[int(np.argmax(fbeta))])
+    negatives = np.sort(score[y == 0])
+    fpr = 1.0 - np.searchsorted(negatives, thresholds, side="left") / len(negatives)
+    fbeta = np.where(fpr <= MAX_FPR, fbeta, -1.0)
+    t = float(thresholds[int(np.argmax(fbeta))]) if (fbeta >= 0).any() else float(thresholds.max())
     ok = (thresholds >= t) & (precision >= HIGH_PRECISION)
     t_high = float(thresholds[ok].min()) if ok.any() else max(t, 0.9)
     return t, max(t_high, t)
@@ -453,7 +461,7 @@ def main() -> None:
         "threshold": round(t, 4),
         "threshold_high": round(t_high, 4),
         "threshold_policy": (
-            f"threshold maximises F{F_BETA:g} on validation; threshold_high is the lowest threshold >= threshold "
+            f"threshold maximises F{F_BETA:g} on validation subject to false-positive rate <= {MAX_FPR}; threshold_high is the lowest threshold >= threshold "
             f"with validation precision >= {HIGH_PRECISION}"
         ),
         "risk_policy": {

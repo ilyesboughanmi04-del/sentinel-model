@@ -1,0 +1,5 @@
+protocol,model,test_rows_seen_in_train,roc_auc,pr_auc,accuracy,precision,recall,f1,fpr,minishop_recall,minishop_fpr
+random_row_split,tfidf_char_ngram_lr,0.8421,0.9965,0.9933,0.9751,0.9448,0.9721,0.9582,0.0236,1.0,1.0
+random_row_split,hgb_monotonic_f1,0.8421,0.7275,0.6174,0.8345,0.9484,0.4612,0.6206,0.0104,1.0,0.0312
+group_split,tfidf_char_ngram_lr,0.0,0.9359,0.9148,0.8294,1.0,0.4404,0.6115,0.0,1.0,1.0
+group_split,hgb_monotonic_f1,0.0,0.7712,0.6848,0.8526,0.9427,0.5497,0.6945,0.0146,1.0,0.0312

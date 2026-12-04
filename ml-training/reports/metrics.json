@@ -92,9 +92,9 @@
   },
   "latency": {
     "n": 500,
-    "p50_ms": 3.353,
-    "p95_ms": 3.769,
-    "mean_ms": 3.271,
+    "p50_ms": 3.345,
+    "p95_ms": 3.772,
+    "mean_ms": 3.285,
     "conditions": "single request, local AMD64 CPU, Python 3.14.10, scikit-learn 1.9.1"
   }
 }

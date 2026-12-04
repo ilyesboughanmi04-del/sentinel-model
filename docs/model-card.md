@@ -57,7 +57,9 @@ collected, and searches are short.
    are added (2,466 rows), only for features that never fire on a normal training request.
 2. **Monotonic constraints**: more attack evidence can never lower the score.
 3. Class weights balanced; thresholds chosen on validation:
-   - `t = 0.8059` maximises F2 (recall weighted ×2);
+   - `t = 0.8059` maximises F2 (recall weighted ×2) among thresholds with validation false-positive
+     rate ≤ 2%. Without the cap, F2 can prefer "flag everything" when anomalies are common in the
+     evaluation data, but live traffic is mostly normal;
    - `t_high = 0.8463` is the lowest threshold ≥ t with validation precision ≥ 0.98.
 
 ### Model comparison (validation)
@@ -99,6 +101,27 @@ Confusion matrix at `t`: TN 9,828 · FP 146 · FN 1,969 · TP 2,404. See `ml-tra
 
 **Latency:** feature extraction plus inference for one request: p50 3.5 ms, p95 4.6 ms
 (local CPU, Python 3.14, scikit-learn 1.9.1, n = 500).
+
+## Comparison with published CSIC 2010 results
+
+Many published CSIC 2010 results report accuracy above 95%. `ml-training/src/benchmark.py` reproduces
+that level and shows where the gap with this model comes from
+(`ml-training/reports/benchmark_comparison.csv`; same threshold rule, test split evaluated once):
+
+| Protocol | Model | Test rows also in train | Accuracy | Precision | Recall | FPR | MiniShop FPR |
+|---|---|---|---|---|---|---|---|
+| Random row split (common in the literature) | TF-IDF char n-grams | 84% | **0.975** | 0.945 | 0.972 | 2.4% | **100%** |
+| Random row split | Sentinel f1 | 84% | 0.835 | 0.948 | 0.461 | 1.0% | 3.1% |
+| Group split (this project) | TF-IDF char n-grams | 0% | 0.829 | 1.000 | 0.440 | 0.0% | **100%** |
+| Group split (this project) | **Sentinel f1, deployed** | 0% | 0.853 | 0.943 | 0.550 | 1.5% | **3.1%** |
+
+- With a random row split, 84% of test rows are exact copies of training rows, because 79% of
+  CSIC rows are duplicates. Scores near the published ones are measuring memorisation.
+- A vocabulary model (TF-IDF) ranks CSIC requests better (ROC-AUC 0.94 vs 0.77 on the group split)
+  because it learns that shop's parameter names and values. It flags **every** normal MiniShop
+  request, so it cannot be deployed on a different application.
+- The deployed model gives up CSIC-specific recall (application tampering) in exchange for
+  behaving correctly on the application it actually monitors.
 
 ## MiniShop controlled set
 
