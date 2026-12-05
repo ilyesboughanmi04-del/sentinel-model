@@ -9,7 +9,8 @@ the Sentinel web threat detection project.
 | `ml-training/` | CSIC 2010 loader, `train.py`, `benchmark.py`, notebook, reports ([README](ml-training/README.md)) |
 | `backend/` | FastAPI service, model artifacts, tests |
 | `database/` | Supabase schema, functions, RLS policies ([README](database/README.md)) |
-| `docs/` | [API](docs/api.md), [model card](docs/model-card.md), [deployment](docs/deployment.md) |
+| `docs/` | [API](docs/api.md), [model card](docs/model-card.md), [deployment](docs/deployment.md), [testing and validation](docs/testing.md) |
+| `e2e/` | Live end-to-end test against the deployed system, fail-open test, reports |
 | `Dockerfile`, `railway.json` | Railway build (repository root is the build context) |
 
 ## Tests
@@ -18,3 +19,5 @@ the Sentinel web threat detection project.
 python -m pytest tests            # features and artifacts
 cd backend && python -m pytest    # API
 ```
+
+End-to-end tests and their latest results: [docs/testing.md](docs/testing.md).

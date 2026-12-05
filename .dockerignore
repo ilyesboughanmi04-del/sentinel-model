@@ -13,3 +13,4 @@ tests
 backend/tests
 **/.pytest_cache
 github info
+e2e
